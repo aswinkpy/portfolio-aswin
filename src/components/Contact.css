@@ -1,0 +1,347 @@
+.contact-section {
+  width: 100%;
+  position: relative;
+  padding: 120px 24px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--border);
+}
+
+.contact-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.contact-header-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 48px;
+}
+
+.contact-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-heading);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+}
+
+.contact-tag svg {
+  color: var(--text-muted);
+}
+
+.contact-tag:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.contact-heading {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-heading);
+}
+
+.contact-subheading {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+/* Contact Grid */
+.contact-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+/* Glassmorphic Contact Card */
+.contact-method-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  cursor: pointer;
+  outline: none;
+  font-family: var(--font-sans);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  color: var(--text-heading);
+}
+
+.contact-method-card:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 
+              0 0 15px -2px var(--accent-color);
+}
+
+.contact-method-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  color: var(--text-muted);
+}
+
+.contact-method-card:hover .contact-method-icon-wrapper {
+  color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+.contact-method-name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Modal Popup Styles */
+.contact-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.contact-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 28px;
+  padding: 32px;
+  box-sizing: border-box;
+  color: var(--text-heading);
+  transform-origin: center;
+}
+
+.contact-modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-heading);
+  transform: rotate(90deg);
+}
+
+.contact-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.contact-modal-icon-header {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.contact-modal-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.contact-modal-detail-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  box-sizing: border-box;
+}
+
+.contact-modal-detail-text {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--text-heading);
+  word-break: break-all;
+}
+
+.contact-modal-copy-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.contact-modal-copy-btn:hover {
+  color: var(--text-heading);
+}
+
+.copy-success {
+  color: #25D366;
+}
+
+.contact-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.contact-modal-action-link {
+  width: 100%;
+  padding: 14px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-modal-cancel-btn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-modal-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-heading);
+}
+
+/* Light theme overrides */
+[data-theme="light"] .contact-tag {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--text-heading);
+}
+
+[data-theme="light"] .contact-tag svg {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .contact-modal-overlay {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .contact-method-icon-wrapper {
+  background: rgba(0, 0, 0, 0.01);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .contact-modal-close-btn {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: var(--border);
+}
+
+/* Responsive grid overrides */
+@media (max-width: 1023px) {
+  .contact-methods-grid {
+    padding: 0 24px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-section {
+    padding: 80px 16px;
+  }
+
+  .contact-header-wrapper {
+    padding: 0 16px;
+  }
+
+  .contact-heading {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .contact-methods-grid {
+    grid-template-columns: 1fr; /* stack vertical on mobile */
+    max-width: 400px;
+    padding: 0 16px;
+  }
+
+  .contact-method-card {
+    padding: 24px 16px;
+  }
+
+  .contact-modal {
+    padding: 24px;
+    border-radius: 20px;
+  }
+}

@@ -1,0 +1,324 @@
+.navbar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 24px 0;
+  pointer-events: none; /* Let clicks pass through outside navbar */
+}
+
+.navbar-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  pointer-events: auto; /* Re-enable clicks inside navbar */
+  transition: 
+    width 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    max-width 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    height 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    padding 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    border-radius 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.4s ease;
+}
+
+/* Scrolled state style changes */
+.navbar-wrapper.scrolled {
+  padding: 16px 0;
+}
+
+.navbar-wrapper.scrolled .navbar-container {
+  width: 65%;
+  max-width: 780px;
+  height: 60px;
+  border-radius: 30px;
+  padding: 0 20px 0 24px;
+}
+
+/* Logo styles */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.logo-icon-svg {
+  fill: none;
+  stroke: var(--text-heading);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s ease, stroke 0.4s ease;
+}
+
+.logo-link:hover .logo-icon-svg {
+  stroke: var(--accent-cyan);
+  transform: rotate(10deg);
+}
+
+.logo-text-wrapper {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--text-heading);
+  white-space: nowrap;
+}
+
+.logo-dot {
+  color: var(--accent-cyan);
+}
+
+/* Nav links styling */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  padding: 8px 4px;
+  transition: color 0.3s ease;
+  font-family: var(--font-sans);
+}
+
+.nav-link:hover {
+  color: var(--text-heading);
+}
+
+.nav-link.active {
+  color: var(--text-heading);
+}
+
+.active-dot {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+/* CTA Button styling */
+.cta-button {
+  background: #ffffff;
+  color: #09090b;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cta-button:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15), 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.cta-button:active {
+  transform: translateY(0.5px);
+}
+
+/* Theme Toggle styles */
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  margin-right: 8px;
+}
+
+.theme-toggle-btn:hover {
+  color: var(--text-heading);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Hamburger menu button */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-heading);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.hamburger-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 900px) {
+  .navbar-wrapper.scrolled .navbar-container {
+    width: 85%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-wrapper {
+    padding: 16px 0;
+  }
+  
+  .navbar-container {
+    width: 90% !important;
+    max-width: 100% !important;
+    height: 60px !important;
+    padding: 0 20px !important;
+    border-radius: 20px !important;
+  }
+
+  .nav-links, .navbar-container .cta-button, .theme-toggle-btn {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Mobile Drawer Styling */
+.mobile-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(9, 9, 11, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 998;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 88px;
+  left: 5%;
+  width: 90%;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 32px 24px;
+  z-index: 999;
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.mobile-drawer::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mobile-drawer::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 999px;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+  text-align: center;
+}
+
+.mobile-nav-link {
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  transition: color 0.3s;
+  display: block;
+  padding: 8px 0;
+}
+
+.mobile-nav-link:hover, .mobile-nav-link.active {
+  color: var(--text-heading);
+}
+
+.mobile-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.mobile-cta {
+  width: 100%;
+  text-align: center;
+  padding: 12px;
+}
+
+.mobile-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: background-color 0.3s;
+}
+
+.mobile-theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-heading);
+}
