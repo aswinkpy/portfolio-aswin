@@ -104,11 +104,7 @@
   color: #1e293b; /* Premium slate dark text */
 }
 
-/* Smooth hover animation */
-.project-card:hover {
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.08), 
-              0 1px 1px 0 rgba(255, 255, 255, 0.9) inset;
-}
+
 
 /* Dark Theme Overrides for Project Card (keeps visual integration) */
 [data-theme="dark"] .project-card {
@@ -117,12 +113,7 @@
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
   color: var(--text);
 }
-[data-theme="dark"] .project-card:hover {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8),
-              0 0 0 1px var(--accent-glow);
-}
+
 
 /* Card Header: small circular logo at the top-left, bold title beside it */
 .project-card-header {
@@ -207,9 +198,7 @@
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.project-card:hover .project-card-main-img {
-  transform: scale(1.02);
-}
+
 
 /* On the right: multiple lines of description with proper spacing and typography */
 .project-card-middle-right {
