@@ -84,7 +84,7 @@
 .project-card {
   width: 100%;
   max-width: 760px; /* default max-width for tablet */
-  background: rgba(255, 255, 255, 0.85); /* Clean white glass background */
+  background: rgba(255, 255, 255, 0.98); /* Clean white glass background */
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(226, 232, 240, 0.8); /* Light gray border */
@@ -112,7 +112,7 @@
 
 /* Dark Theme Overrides for Project Card (keeps visual integration) */
 [data-theme="dark"] .project-card {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(14, 14, 16, 0.98);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
   color: var(--text);

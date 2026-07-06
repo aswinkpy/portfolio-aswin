@@ -149,9 +149,9 @@
   position: relative;
   width: 100%;
   max-width: 440px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: rgba(18, 18, 22, 0.95);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: 28px;
@@ -297,6 +297,10 @@
 
 [data-theme="light"] .contact-modal-overlay {
   background: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .contact-modal {
+  background: rgba(255, 255, 255, 0.95);
 }
 
 [data-theme="light"] .contact-method-icon-wrapper {
