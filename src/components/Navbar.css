@@ -6,6 +6,8 @@
   z-index: 1000;
   padding: 24px 0;
   pointer-events: none; /* Let clicks pass through outside navbar */
+  display: flex;
+  justify-content: center;
 }
 
 .navbar-container {
@@ -233,9 +235,9 @@
   left: 0;
   width: 100%;
   height: 100vh;
-  background: rgba(9, 9, 11, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(9, 9, 11, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   z-index: 998;
 }
 
